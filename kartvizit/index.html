@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<!-- saved from url=(0036)http://127.0.0.1:5500/kartvizit.html -->
+<html lang="tr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartvizit</title>
+    <script src="./Kartvizit2_files/saved_resource"></script>
+    <link href="./Kartvizit2_files/css2" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .heading-font {
+            font-family: 'Outfit', sans-serif;
+        }
+        .business-card {
+            aspect-ratio: 1.75 / 1;
+            width: 100%;
+            max-width: 450px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        .business-card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        .theme-blue { 
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%); 
+            color: white; 
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .logo-container {
+            width: 87.5px;
+            height: 87.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: transparent;
+            border-radius: 0.75rem;
+            padding: 4px;
+        }
+        .logo-preview {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .no-print {
+            display: block;
+        }
+        .print-only {
+            display: none;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .screen-only { display: none !important; }
+            .print-only { 
+                display: block !important; 
+            }
+            body { 
+                background: white; 
+                padding: 0;
+                margin: 0;
+            }
+            .print-card {
+                width: 100%;
+                max-width: 900px;
+                aspect-ratio: 1.75 / 1;
+                margin: 0 auto;
+                page-break-after: always;
+                page-break-inside: avoid;
+            }
+            .print-card:last-child {
+                page-break-after: auto;
+            }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.ml-4{margin-left:1rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.flex{display:flex}.grid{display:grid}.h-1{height:0.25rem}.h-20{height:5rem}.h-5{height:1.25rem}.h-full{height:100%}.w-12{width:3rem}.w-20{width:5rem}.w-5{width:1.25rem}.w-full{width:100%}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-x-6{column-gap:1.5rem}.gap-y-2{row-gap:0.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.border-2{border-width:2px}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.bg-current{background-color:currentColor}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.p-1\.5{padding:0.375rem}.p-8{padding:2rem}.text-center{text-align:center}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[9px\]{font-size:9px}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-light{font-weight:300}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.opacity-20{opacity:0.2}.opacity-50{opacity:0.5}.opacity-60{opacity:0.6}.opacity-80{opacity:0.8}.opacity-90{opacity:0.9}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}</style></head>
+<body>
+    <!-- EKRAN İÇİN KART (Çevrilebilir) -->
+    <div id="card-container" class="business-card screen-only">
+        <div class="card-inner">
+            <!-- ÖN YÜZ -->
+            <div class="card-front theme-blue p-8 flex flex-col justify-between">
+                <div class="flex justify-end items-start">
+                    <!-- SAĞ ÜST: LOGO ALANI -->
+                    <div class="logo-container shadow-xl">
+                        <img src="./Kartvizit2_files/logo.svg" alt="Logo" class="logo-preview">
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-3xl font-bold heading-font leading-tight">Şükrü Gençoğlu</h3>
+                    <p class="text-sm opacity-80 mt-1 uppercase tracking-widest font-light">Growth Engineer</p>
+                </div>
+                
+                <div class="flex justify-between items-end">
+                    <div class="text-[10px] font-bold tracking-[0.2em] opacity-50">DİJİTAL OPERASYON VE BÜYÜME YÖNETİCİSİ</div>
+                    <div class="w-12 h-1 bg-current opacity-20 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- ARKA YÜZ -->
+            <div class="card-back theme-blue p-8 flex flex-col justify-between">
+                <!-- Üst Kısım: Hizmetler (Sol) + QR Kod (Sağ) -->
+                <div class="flex items-start justify-between mb-4">
+                    <!-- Sol - Hizmetler -->
+                    <div class="flex-1">
+                        <h4 class="text-xs font-bold mb-2 opacity-90">Hizmetler</h4>
+                        <div class="text-[10px] leading-relaxed opacity-80">
+                            <p>Google Ads &amp; Meta CAPI</p>
+                            <p>Server-Side Tracking</p>
+                            <p>Custom GTM &amp; Data Layers</p>
+                            <p>E-commerce &amp; Lead Gen.</p>
+                            <p>Landing Page Tasarımı</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Sağ - QR Kod -->
+                    <div class="flex items-start justify-center ml-4">
+                        <div class="w-20 h-20 bg-white p-1.5 rounded-lg shadow-xl">
+                            <div class="w-full h-full bg-slate-100 flex items-center justify-center border-2 border-slate-200">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400">
+                                    <rect x="3" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="14" width="7" height="7"></rect>
+                                    <rect x="3" y="14" width="7" height="7"></rect>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Alt Kısım: İletişim Bilgileri + Slogan -->
+                <div>
+                    <div class="grid grid-cols-2 gap-x-6 gap-y-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-5 h-5 rounded-full glass flex items-center justify-center shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            </div>
+                            <span class="text-[10px] font-medium">+90 532 407 2694</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-5 h-5 rounded-full glass flex items-center justify-center shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            </div>
+                            <span class="text-[10px] font-medium">sukrugencoglu10@gmail.com</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Slogan -->
+                    <div class="text-center text-[9px] opacity-60 font-medium tracking-wider mt-2">
+                        Veri Odaklı Büyüme Stratejileri
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- YAZDIR İÇİN KARTLAR (Düz, iki ayrı sayfa) -->
+    <div class="print-only">
+        <!-- ÖN YÜZ -->
+        <div class="print-card theme-blue p-8 flex flex-col justify-between" style="border-radius: 1.25rem;">
+            <div style="display: flex; justify-content: flex-end; align-items: flex-start;">
+                <div style="width: 87.5px; height: 87.5px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: transparent; border-radius: 0.75rem; padding: 4px;">
+                    <img src="./Kartvizit2_files/logo.svg" alt="Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                </div>
+            </div>
+            
+            <div>
+                <h3 style="font-size: 1.875rem; font-weight: 700; font-family: &#39;Outfit&#39;, sans-serif; line-height: 1.2; color: white;">Şükrü Gençoğlu</h3>
+                <p style="font-size: 0.875rem; opacity: 0.8; margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 300; color: white;">Growth Engineer</p>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.2em; opacity: 0.5; color: white;">DİJİTAL OPERASYON VE BÜYÜME YÖNETİCİSİ</div>
+                <div style="width: 3rem; height: 0.25rem; background: currentColor; opacity: 0.2; border-radius: 9999px;"></div>
+            </div>
+        </div>
+        
+        <!-- ARKA YÜZ -->
+        <div class="print-card theme-blue p-8 flex flex-col justify-between" style="border-radius: 1.25rem;">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem;">
+                <div style="flex: 1;">
+                    <h4 style="font-size: 0.75rem; font-weight: 700; margin-bottom: 0.5rem; opacity: 0.9; color: white;">Hizmetler</h4>
+                    <div style="font-size: 10px; line-height: 1.6; opacity: 0.8; color: white;">
+                        <p>Google Ads &amp; Meta CAPI</p>
+                        <p>Server-Side Tracking</p>
+                        <p>Custom GTM &amp; Data Layers</p>
+                        <p>E-commerce &amp; Lead Gen.</p>
+                        <p>Landing Page Tasarımı</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: flex-start; justify-content: center; margin-left: 1rem;">
+                    <div style="width: 80px; height: 80px; background: white; padding: 6px; border-radius: 0.5rem; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);">
+                        <div style="width: 100%; height: 100%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; border: 2px solid #cbd5e1;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 1.5rem; margin-bottom: 0.75rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <div style="width: 20px; height: 20px; border-radius: 50%; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </div>
+                        <span style="font-size: 10px; font-weight: 500; color: white;">+90 532 407 2694</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <div style="width: 20px; height: 20px; border-radius: 50%; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                        <span style="font-size: 10px; font-weight: 500; color: white;">sukrugencoglu10@gmail.com</span>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; font-size: 9px; opacity: 0.6; font-weight: 500; letter-spacing: 0.05em; margin-top: 0.5rem; color: white;">
+                    Veri Odaklı Büyüme Stratejileri
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 30px;" class="no-print">
+        <button onclick="printToPDF()" style="background: rgb(30, 58, 138); color: white; padding: 12px 24px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px; transition: 0.2s;" onmouseover="this.style.background=&#39;#1e3a8a&#39;" onmouseout="this.style.background=&#39;#1e40af&#39;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle; margin-right: 8px;"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            Yazdır / PDF Olarak Kaydet
+        </button>
+        <p style="color: #64748b; font-size: 12px; margin-top: 10px;">Önizlemede "PDF olarak kaydet" seçeneğini kullanın</p>
+    </div>
+    
+    <script>
+        // Kart çevirme fonksiyonu
+        document.getElementById('card-container').addEventListener('click', function() {
+            this.classList.toggle('flipped');
+        });
+        
+        // PDF yazdırma fonksiyonu
+        function printToPDF() {
+            // Kartı düz hale getir (ön yüz göster)
+            const card = document.getElementById('card-container');
+            card.classList.remove('flipped');
+            
+            // Kısa bir gecikme sonra yazdır
+            setTimeout(function() {
+                window.print();
+            }, 100);
+        }
+    </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+<a id="bottomBar" style="position: fixed; bottom: -40px; left: 0px; z-index: 9999; transform: translateX(-50%); background-color: transparent; border-radius: 5px 5px 0px 0px; opacity: 0.3; padding: 5px; transition: 0.3s; cursor: pointer; max-height: 100px; max-width: 45px;"><img src="chrome-extension://kobncfkmjelbefaoohoblamnbackjggk/icon/icon_32.png" style="width: 32px; height: 32px;"></a></body></html>

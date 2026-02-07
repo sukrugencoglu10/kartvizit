@@ -1,0 +1,227 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #2a2a2a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    width: 85.6mm;
+    height: 53.98mm;
+    background: white;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ÖN YÜZ */
+.front .card-header {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    padding: 15px 20px;
+    color: white;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.logo svg {
+    width: 45px;
+    height: 45px;
+    color: white;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.growth {
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.engineer {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+}
+
+.name-section h1 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.name-section .title {
+    font-size: 9px;
+    opacity: 0.9;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+}
+
+.card-body {
+    padding: 15px 20px;
+    background: white;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.contact-column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9px;
+    color: #1a1a1a;
+}
+
+.contact-item .icon {
+    width: 14px;
+    height: 14px;
+    color: #1a1a1a;
+    flex-shrink: 0;
+}
+
+.quote {
+    font-size: 8px;
+    font-style: italic;
+    color: #1a1a1a;
+    margin-top: 8px;
+    line-height: 1.4;
+}
+
+/* ARKA YÜZ */
+.back {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+    color: white;
+}
+
+.back-content {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 20px;
+    gap: 20px;
+}
+
+.services-section h2 {
+    font-size: 13px;
+    margin-bottom: 8px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.tech-title {
+    margin-top: 15px;
+}
+
+.services-section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.services-section li {
+    font-size: 9px;
+    margin-bottom: 4px;
+    padding-left: 10px;
+    position: relative;
+    line-height: 1.4;
+}
+
+.services-section li:before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: white;
+}
+
+.qr-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.qr-code {
+    width: 120px;
+    height: 120px;
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    border: 3px solid white;
+}
+
+.qr-code svg {
+    width: 100%;
+    height: 100%;
+}
+
+.qr-text {
+    font-size: 11px;
+    text-align: center;
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+/* Yazıcı için */
+@media print {
+    body {
+        background: white;
+    }
+    
+    .container {
+        gap: 0;
+        page-break-after: always;
+    }
+    
+    .card {
+        box-shadow: none;
+        page-break-inside: avoid;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .card {
+        transform: scale(1.2);
+    }
+}
